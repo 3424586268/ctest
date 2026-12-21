@@ -96,6 +96,30 @@
   .card.revealed .reveal{background:#fff;border-style:solid;color:var(--muted)}
   .card.revealed .reveal:hover{background:#f4f6fb;color:var(--ink)}
 
+  /* 填空题 */
+  .qtype-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:2px 7px;
+    border-radius:6px;margin-left:8px;vertical-align:middle;background:#fff2e0;color:#d97706}
+  .qtext .blank-slot{display:inline-block;min-width:74px;border-bottom:2px dashed #c3cbdb;color:#aeb8c9;
+    font-weight:500;padding:0 6px;text-align:center}
+  .blank-answer{padding:0 20px 18px 63px}
+  .blank-qtext{color:#3c4759;font-size:15px;line-height:2.1;margin-bottom:14px}
+  .blank-input{display:inline-block;min-width:110px;border:1.5px solid var(--brand);background:var(--brand-soft);
+    border-radius:8px;padding:4px 10px;font-size:14px;font-family:inherit;color:var(--ink);outline:none;
+    transition:.18s;text-align:center}
+  .blank-input:focus{border-color:var(--brand-deep);box-shadow:0 0 0 3px rgba(67,97,238,.18)}
+  .blank-input.right{border-color:var(--ok);background:#e7f7ef;color:#126b49}
+  .blank-input.wrong{border-color:var(--danger);background:#fdeeee;color:#b3262b}
+  .blank-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .btn-sm{padding:7px 14px;font-size:12.5px}
+  .btn-check{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn-check:hover{background:#137a51;color:#fff}
+  .blank-feedback{font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
+  .blank-feedback.ok{color:var(--ok)}
+  .blank-feedback.no{color:var(--danger)}
+  .blank-key{padding:0 20px 18px 63px;display:none}
+  .card.show-key .blank-key{display:block;animation:fade .22s ease}
+  .blank-key .ans-body{background:#f8f9fd;border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+
   .empty{text-align:center;padding:70px 20px;color:var(--muted)}
   .empty svg{width:48px;height:48px;stroke:#c3cbdb;fill:none;stroke-width:1.5;margin-bottom:12px}
   .empty h3{margin:0 0 6px;color:var(--ink);font-size:17px}
@@ -125,10 +149,27 @@
 
   .hint{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
   @media(max-width:640px){
-    header{padding-top:26px}.title h1{font-size:22px}
-    .ans,.recite-ans{padding-left:20px}.acts{opacity:1}
+    header{padding-top:26px;gap:14px}
+    .title h1{font-size:21px}
+    .stats{width:100%}
     .toolbar{position:static}
+    .search{min-width:100%}
+    /* 题目区独占一行，操作按钮换行到下方 */
+    .qbar{flex-wrap:wrap;gap:8px 12px;padding:16px 18px}
+    .qbar>div:nth-child(2){order:2;flex:1 1 0;min-width:0}
+    .num{order:1}
+    .chev{order:3;margin-top:4px}
+    .acts{order:4;opacity:1;flex:0 0 100%;justify-content:flex-end;
+      border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+    .icon-btn{width:34px;height:34px}
+    .ans,.recite-ans{padding-left:18px;padding-right:18px}
   }
+
+  /* 题型切换 */
+  .switch{display:inline-flex;gap:4px;background:#eef1f8;border-radius:10px;padding:3px;margin-top:10px}
+  .sw-item{font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none;padding:5px 13px;border-radius:8px;transition:.18s}
+  .sw-item:hover{color:var(--brand)}
+  .sw-item.active{background:#fff;color:var(--brand);box-shadow:0 1px 5px rgba(40,60,120,.12)}
 </style>
 </head>
 <body>
@@ -136,7 +177,11 @@
   <header>
     <div class="title">
       <h1><span class="dot"></span>专业课知识库 · 简答题工作台</h1>
-      <p>按「题目（带序号）— 答案」存储 · 数据保存在本机浏览器，无需联网</p>
+      <p>简答题 · 数据保存在本机浏览器，无需联网</p>
+      <div class="switch">
+        <a class="sw-item active" href="index.html">简答题</a>
+        <a class="sw-item" href="blank.html">填空题</a>
+      </div>
     </div>
     <div class="stats">
       <div class="stat"><b id="statTotal">0</b><span>题目总数</span></div>
@@ -356,9 +401,9 @@ const DEFAULT_DATA = [
     "cat": "concept"
   }
 ];
-const KEY = 'kb_workbench_v1';
+const KEY = 'kb_essay_v1';
+const OLD_KEY = 'kb_workbench_v1';
 
-// 知识点分类（key / 名称 / 主色 / 浅底）
 const CATS = [
   {key:'concept', label:'基础概念',  color:'#4361ee', bg:'#eef1ff'},
   {key:'linear',  label:'线性表',    color:'#0891b2', bg:'#e3f6fb'},
@@ -367,19 +412,20 @@ const CATS = [
   {key:'tree',    label:'树与二叉树',color:'#16a34a', bg:'#e7f7ec'},
   {key:'graph',   label:'图',        color:'#ea580c', bg:'#fff0e6'},
   {key:'hash',    label:'查找与散列',color:'#d97706', bg:'#fdf3e2'},
-  {key:'sort',    label:'排序',      color:'#e11d48', bg:'#ffe9ed'}
+  {key:'sort',    label:'排序',      color:'#e11d48', bg:'#ffe9ed'},
+  {key:'c',       label:'C语言基础', color:'#0e7490', bg:'#e2f5f9'}
 ];
-// 旧数据（无 cat 字段）按原题序号迁移分类
 const MIGRATE = {1:'concept',2:'stack',3:'concept',4:'concept',5:'sort',6:'linear',7:'tree',8:'tree',
   9:'stack',10:'stack',11:'tree',12:'tree',13:'graph',14:'concept',15:'linear',16:'tree',17:'graph',
   18:'hash',19:'stack',20:'linear',21:'string',22:'stack',23:'graph',24:'stack',25:'concept',26:'concept',27:'concept'};
 const catOf = k => CATS.find(c=>c.key===k);
+const isBlank = item => item.type==='blank' && Array.isArray(item.blanks);
 
 const $ = s => document.querySelector(s);
 const list = $('#list');
 let data = load();
-let mode = 'browse';   // browse | recite
-let curCat = 'all';    // 当前选中分类
+let mode = 'browse';
+let curCat = 'all';
 let editIndex = -1;
 
 function load(){
@@ -388,12 +434,23 @@ function load(){
     const raw = localStorage.getItem(KEY);
     if(raw){ const p = JSON.parse(raw); if(Array.isArray(p)) d = p; }
   }catch(e){}
+  if(!d){
+    // 首次打开：从旧版综合数据迁移出简答题，保留用户此前编辑
+    try{
+      const old = JSON.parse(localStorage.getItem(OLD_KEY) || 'null');
+      if(Array.isArray(old)) d = old.filter(x => x && !isBlank(x));
+    }catch(e){}
+  }
   if(!d) d = JSON.parse(JSON.stringify(DEFAULT_DATA));
-  // 迁移：为缺失分类的旧记录补上 cat
   let changed = false;
   d.forEach((item,idx)=>{
     if(!item.cat){ item.cat = MIGRATE[item.no] || MIGRATE[idx+1] || 'concept'; changed = true; }
   });
+  const have = new Set(d.map(x=>x.q));
+  DEFAULT_DATA.forEach(def=>{
+    if(!have.has(def.q)){ d.push(JSON.parse(JSON.stringify(def))); changed = true; }
+  });
+  d.forEach((x,i)=>{ x.no = i+1; });
   if(changed){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
   return d;
 }
@@ -404,7 +461,6 @@ function save(){
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function fmt(text){
   let s = esc(text);
-  // 轻量公式渲染：\(x^2\) -> x<sup>2</sup>
   s = s.replace(/\\\(([\s\S]*?)\\\)/g, (m,p)=> p.replace(/\^\{?([A-Za-z0-9]+)\}?/g, '<sup>$1</sup>'));
   s = s.replace(/\n/g,'<br>');
   return s;
@@ -435,18 +491,15 @@ function render(){
     const kwOK = !kw || item.q.toLowerCase().includes(kw) || item.answer.toLowerCase().includes(kw);
     return catOK && kwOK;
   });
-
   $('#statTotal').textContent = data.length;
   $('#statCats').textContent = CATS.filter(c=>data.some(d=>d.cat===c.key)).length;
   $('#statShow').textContent = shown.length;
-
   if(!shown.length){
     list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/></svg><h3>没有找到题目</h3><p>试试其他关键词，或切换分类</p></div>';
     return;
   }
-
   list.innerHTML = shown.map(({item,i})=>{
-    const no = i+1;
+    const no = item.no || i+1;
     const recite = mode==='recite';
     const c = catOf(item.cat) || CATS[0];
     const badge = `<span class="badge" style="color:${c.color};background:${c.bg}">${c.label}</span>`;
@@ -465,7 +518,7 @@ function render(){
     </div>`;
   }).join('');
 }
-// 手风琴：展开当前卡片前，先收起其它所有卡片的答案
+
 function closeAllExcept(exceptCard){
   document.querySelectorAll('.card').forEach(c=>{
     if(c===exceptCard) return;
@@ -474,7 +527,6 @@ function closeAllExcept(exceptCard){
     if(b) b.textContent = '显示答案';
   });
 }
-// 把指定题目平滑滚动到视野中央（避开顶部吸顶工具栏）
 function scrollToCard(card){
   requestAnimationFrame(()=>{
     setTimeout(()=>card.scrollIntoView({behavior:'smooth', block:'center'}), 30);
@@ -485,7 +537,6 @@ function toggleCard(qbar){
   const willOpen = !card.classList.contains('open');
   closeAllExcept(card);
   card.classList.toggle('open', willOpen);
-  // 背诵模式下点题目行等同于收回/展开答案按钮
   const b = card.querySelector('.reveal');
   if(b){
     const willReveal = willOpen;
@@ -498,7 +549,6 @@ function toggleReveal(btn){
   const card = btn.closest('.card');
   const willReveal = !card.classList.contains('revealed');
   closeAllExcept(card);
-  // 让题目行与答案按钮状态保持一致
   card.classList.toggle('open', willReveal);
   card.classList.toggle('revealed', willReveal);
   btn.textContent = willReveal ? '收起答案' : '显示答案';
@@ -526,8 +576,10 @@ function saveModal(){
   if(!q){ toast('请输入题目'); $('#fQ').focus(); return; }
   if(editIndex<0){
     data.push({q,answer:a,cat,no:data.length+1});
-    curCat = cat; // 新增后定位到该分类，方便看到
-  } else { data[editIndex].q=q; data[editIndex].answer=a; data[editIndex].cat=cat; }
+    curCat = cat;
+  } else {
+    data[editIndex].q=q; data[editIndex].answer=a; data[editIndex].cat=cat;
+  }
   save(); closeModal(); render();
 }
 function delItem(i){
@@ -556,7 +608,7 @@ $('#exportBtn').addEventListener('click', ()=>{
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='知识库备份_'+new Date().toISOString().slice(0,10)+'.json';
+  a.download='简答题备份_'+new Date().toISOString().slice(0,10)+'.json';
   a.click(); URL.revokeObjectURL(a.href); toast('备份已导出');
 });
 $('#importBtn').addEventListener('click', ()=> $('#fileInput').click());
@@ -576,6 +628,7 @@ $('#fileInput').addEventListener('change', e=>{
 });
 
 render();
+
 </script>
 </body>
 </html>

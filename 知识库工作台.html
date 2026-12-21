@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>专业课知识库 · 简答题工作台</title>
+<title>专业课知识库 · 学习工作台</title>
 <style>
   :root{
     --bg:#f4f6fb; --card:#ffffff; --ink:#1f2733; --muted:#7a8699;
@@ -96,6 +96,30 @@
   .card.revealed .reveal{background:#fff;border-style:solid;color:var(--muted)}
   .card.revealed .reveal:hover{background:#f4f6fb;color:var(--ink)}
 
+  /* 填空题 */
+  .qtype-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:2px 7px;
+    border-radius:6px;margin-left:8px;vertical-align:middle;background:#fff2e0;color:#d97706}
+  .qtext .blank-slot{display:inline-block;min-width:74px;border-bottom:2px dashed #c3cbdb;color:#aeb8c9;
+    font-weight:500;padding:0 6px;text-align:center}
+  .blank-answer{padding:0 20px 18px 63px}
+  .blank-qtext{color:#3c4759;font-size:15px;line-height:2.1;margin-bottom:14px}
+  .blank-input{display:inline-block;min-width:110px;border:1.5px solid var(--brand);background:var(--brand-soft);
+    border-radius:8px;padding:4px 10px;font-size:14px;font-family:inherit;color:var(--ink);outline:none;
+    transition:.18s;text-align:center}
+  .blank-input:focus{border-color:var(--brand-deep);box-shadow:0 0 0 3px rgba(67,97,238,.18)}
+  .blank-input.right{border-color:var(--ok);background:#e7f7ef;color:#126b49}
+  .blank-input.wrong{border-color:var(--danger);background:#fdeeee;color:#b3262b}
+  .blank-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .btn-sm{padding:7px 14px;font-size:12.5px}
+  .btn-check{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn-check:hover{background:#137a51;color:#fff}
+  .blank-feedback{font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
+  .blank-feedback.ok{color:var(--ok)}
+  .blank-feedback.no{color:var(--danger)}
+  .blank-key{padding:0 20px 18px 63px;display:none}
+  .card.show-key .blank-key{display:block;animation:fade .22s ease}
+  .blank-key .ans-body{background:#f8f9fd;border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+
   .empty{text-align:center;padding:70px 20px;color:var(--muted)}
   .empty svg{width:48px;height:48px;stroke:#c3cbdb;fill:none;stroke-width:1.5;margin-bottom:12px}
   .empty h3{margin:0 0 6px;color:var(--ink);font-size:17px}
@@ -135,8 +159,8 @@
 <div class="wrap">
   <header>
     <div class="title">
-      <h1><span class="dot"></span>专业课知识库 · 简答题工作台</h1>
-      <p>按「题目（带序号）— 答案」存储 · 数据保存在本机浏览器，无需联网</p>
+      <h1><span class="dot"></span>专业课知识库 · 学习工作台</h1>
+      <p>简答题 + 填空题（挖空作答） · 数据保存在本机浏览器，无需联网</p>
     </div>
     <div class="stats">
       <div class="stat"><b id="statTotal">0</b><span>题目总数</span></div>
@@ -354,6 +378,197 @@ const DEFAULT_DATA = [
     "no": 27,
     "answer": "栈和队列的逻辑结构相同，其存储表示也可相同（顺序存储和链式存储），但由于其运算集合不同而成为不同的数据结构。",
     "cat": "concept"
+  },
+  {
+    "q": "循环队列的引入目的是为了克服（假溢出时大量移动元素）。",
+    "no": 28,
+    "answer": "循环队列的引入目的是为了克服（假溢出时大量移动元素）。",
+    "blanks": [
+      "假溢出时大量移动元素"
+    ],
+    "cat": "stack",
+    "type": "blank"
+  },
+  {
+    "q": "一个算法具有五个特性：（有穷性、确定性、可行性、输入、输出）。",
+    "no": 29,
+    "answer": "一个算法具有五个特性：（有穷性、确定性、可行性、输入、输出）。",
+    "blanks": [
+      "有穷性、确定性、可行性、输入、输出"
+    ],
+    "cat": "concept",
+    "type": "blank"
+  },
+  {
+    "q": "栈是（操作受限）的线性表，其运算遵循后入先出的原则。",
+    "no": 30,
+    "answer": "栈是（操作受限）的线性表，其运算遵循后入先出的原则。",
+    "blanks": [
+      "操作受限"
+    ],
+    "cat": "stack",
+    "type": "blank"
+  },
+  {
+    "q": "链接存储的特点是利用（指针）来表示数据元素之间的逻辑关系。",
+    "no": 31,
+    "answer": "链接存储的特点是利用（指针）来表示数据元素之间的逻辑关系。",
+    "blanks": [
+      "指针"
+    ],
+    "cat": "concept",
+    "type": "blank"
+  },
+  {
+    "q": "一个连通图的生成树是一个（极小连通子图）。",
+    "no": 32,
+    "answer": "一个连通图的生成树是一个（极小连通子图）。",
+    "blanks": [
+      "极小连通子图"
+    ],
+    "cat": "graph",
+    "type": "blank"
+  },
+  {
+    "q": "如果含N个顶点的图形成一个环，则它有（N）棵生成树。",
+    "no": 33,
+    "answer": "如果含N个顶点的图形成一个环，则它有（N）棵生成树。",
+    "blanks": [
+      "N"
+    ],
+    "cat": "graph",
+    "type": "blank"
+  },
+  {
+    "q": "快速排序的最坏时间复杂度是 （O(N*log₂N)），平均时间复杂度是 （O(N*log₂N)）。",
+    "no": 34,
+    "answer": "快速排序的最坏时间复杂度是 （O(N*log₂N)），平均时间复杂度是 （O(N*log₂N)）。",
+    "blanks": [
+      "O(N*log₂N)",
+      "O(N*log₂N)"
+    ],
+    "cat": "sort",
+    "type": "blank"
+  },
+  {
+    "q": "设哈夫曼树中共有 N 个节点，则该哈夫曼树中有（0）个度数为 1 的节点。",
+    "no": 35,
+    "answer": "设哈夫曼树中共有 N 个节点，则该哈夫曼树中有（0）个度数为 1 的节点。",
+    "blanks": [
+      "0"
+    ],
+    "cat": "tree",
+    "type": "blank"
+  },
+  {
+    "q": "一个数据结构在计算机中的（表示）称为存储结构。",
+    "no": 36,
+    "answer": "一个数据结构在计算机中的（表示）称为存储结构。",
+    "blanks": [
+      "表示"
+    ],
+    "cat": "concept",
+    "type": "blank"
+  },
+  {
+    "q": "组成串的数据元素只能是（字符）。",
+    "no": 37,
+    "answer": "组成串的数据元素只能是（字符）。",
+    "blanks": [
+      "字符"
+    ],
+    "cat": "string",
+    "type": "blank"
+  },
+  {
+    "q": "一个字符串中（任意个连续字符组成的子序列）称为该串的子串。",
+    "no": 38,
+    "answer": "一个字符串中（任意个连续字符组成的子序列）称为该串的子串。",
+    "blanks": [
+      "任意个连续字符组成的子序列"
+    ],
+    "cat": "string",
+    "type": "blank"
+  },
+  {
+    "q": "所谓的稀疏矩阵，指的是（非零元很少且分布无规律）。",
+    "no": 39,
+    "answer": "所谓的稀疏矩阵，指的是（非零元很少且分布无规律）。",
+    "blanks": [
+      "非零元很少且分布无规律"
+    ],
+    "cat": "concept",
+    "type": "blank"
+  },
+  {
+    "q": "变量有两个值，一个是变量本身的值，另一个是变量的（地址）。",
+    "no": 40,
+    "answer": "变量有两个值，一个是变量本身的值，另一个是变量的（地址）。",
+    "blanks": [
+      "地址"
+    ],
+    "cat": "c",
+    "type": "blank"
+  },
+  {
+    "q": "用户自定义函数由（函数头）和函数体两部分组成。",
+    "no": 41,
+    "answer": "用户自定义函数由（函数头）和函数体两部分组成。",
+    "blanks": [
+      "函数头"
+    ],
+    "cat": "c",
+    "type": "blank"
+  },
+  {
+    "q": "一个C语言源程序由若干个（函数）组成。",
+    "no": 42,
+    "answer": "一个C语言源程序由若干个（函数）组成。",
+    "blanks": [
+      "函数"
+    ],
+    "cat": "c",
+    "type": "blank"
+  },
+  {
+    "q": "C语言中，函数分为系统提供的（库函数）和用户自定义函数两类，也可分为有参函数和无参函数。",
+    "no": 43,
+    "answer": "C语言中，函数分为系统提供的（库函数）和用户自定义函数两类，也可分为有参函数和无参函数。",
+    "blanks": [
+      "库函数"
+    ],
+    "cat": "c",
+    "type": "blank"
+  },
+  {
+    "q": "函数的递归调用，指在调用一个函数的过程中，（直接或间接地调用该函数本身）。",
+    "no": 44,
+    "answer": "函数的递归调用，指在调用一个函数的过程中，（直接或间接地调用该函数本身）。",
+    "blanks": [
+      "直接或间接地调用该函数本身"
+    ],
+    "cat": "c",
+    "type": "blank"
+  },
+  {
+    "q": "在函数内部定义，只在本函数内有效的变量是（局部变量）。",
+    "no": 45,
+    "answer": "在函数内部定义，只在本函数内有效的变量是（局部变量）。",
+    "blanks": [
+      "局部变量"
+    ],
+    "cat": "c",
+    "type": "blank"
+  },
+  {
+    "q": "在C语言中，要读取某个数据文件里的数据，首先要将该文件处于打开状态，即对该文件进行（打开文件）操作。",
+    "no": 46,
+    "answer": "在C语言中，要读取某个数据文件里的数据，首先要将该文件处于打开状态，即对该文件进行（打开文件）操作。",
+    "blanks": [
+      "打开文件"
+    ],
+    "cat": "c",
+    "type": "blank"
   }
 ];
 const KEY = 'kb_workbench_v1';
@@ -367,7 +582,8 @@ const CATS = [
   {key:'tree',    label:'树与二叉树',color:'#16a34a', bg:'#e7f7ec'},
   {key:'graph',   label:'图',        color:'#ea580c', bg:'#fff0e6'},
   {key:'hash',    label:'查找与散列',color:'#d97706', bg:'#fdf3e2'},
-  {key:'sort',    label:'排序',      color:'#e11d48', bg:'#ffe9ed'}
+  {key:'sort',    label:'排序',      color:'#e11d48', bg:'#ffe9ed'},
+  {key:'c',       label:'C语言基础', color:'#0e7490', bg:'#e2f5f9'}
 ];
 // 旧数据（无 cat 字段）按原题序号迁移分类
 const MIGRATE = {1:'concept',2:'stack',3:'concept',4:'concept',5:'sort',6:'linear',7:'tree',8:'tree',
@@ -389,11 +605,18 @@ function load(){
     if(raw){ const p = JSON.parse(raw); if(Array.isArray(p)) d = p; }
   }catch(e){}
   if(!d) d = JSON.parse(JSON.stringify(DEFAULT_DATA));
-  // 迁移：为缺失分类的旧记录补上 cat
   let changed = false;
+  // 迁移1：为缺失分类的旧记录补上 cat
   d.forEach((item,idx)=>{
     if(!item.cat){ item.cat = MIGRATE[item.no] || MIGRATE[idx+1] || 'concept'; changed = true; }
   });
+  // 迁移2：把 DEFAULT_DATA 中本地缺失的题目追加进来（按题干匹配），保留用户已有编辑
+  const have = new Set(d.map(x=>x.q));
+  DEFAULT_DATA.forEach(def=>{
+    if(!have.has(def.q)){ d.push(JSON.parse(JSON.stringify(def))); changed = true; }
+  });
+  // 重新编号
+  d.forEach((x,i)=>{ x.no = i+1; });
   if(changed){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
   return d;
 }
@@ -427,6 +650,22 @@ function renderCats(){
 }
 function pickCat(key){ curCat = key; render(); }
 
+// 把填空题题干中的（答案）替换为挖空占位符，用于列表行展示
+function qWithSlots(q){
+  const esc = s => String(s);
+  return esc(q).replace(/（([^）]*)）/g, '<span class="blank-slot">　</span>');
+}
+// 把填空题题干渲染成带输入框的形式；mode='input' 可填，'key' 显示答案
+function qWithInputs(q, answers, mode){
+  let idx = 0;
+  return q.replace(/（([^）]*)）/g, ()=>{
+    const a = answers[idx++];
+    if(mode==='key') return `<span class="blank-input right" style="min-width:auto;border:none;background:#e7f7ef">${esc(a)}</span>`;
+    return `<input class="blank-input" data-a="${esc(a).replace(/"/g,'&quot;')}" placeholder="第${idx}空" autocomplete="off">`;
+  });
+}
+function isBlank(item){ return item.type==='blank' && Array.isArray(item.blanks); }
+
 function render(){
   renderCats();
   const kw = $('#search').value.trim().toLowerCase();
@@ -446,32 +685,91 @@ function render(){
   }
 
   list.innerHTML = shown.map(({item,i})=>{
-    const no = i+1;
+    const no = item.no || i+1;
     const recite = mode==='recite';
     const c = catOf(item.cat) || CATS[0];
     const badge = `<span class="badge" style="color:${c.color};background:${c.bg}">${c.label}</span>`;
-    return `<div class="card${recite?' hide-ans':''}" data-i="${i}">
+    const blank = isBlank(item);
+    const typeTag = blank ? '<span class="qtype-tag">填空</span>' : '';
+    const qDisplay = blank ? fmt(qWithSlots(item.q)) : fmt(item.q);
+
+    // 答案区：简答题与填空题分开
+    let answerPart = '';
+    if(blank){
+      answerPart = `
+        <div class="blank-answer">
+          <div class="blank-qtext">${fmt(qWithInputs(item.q, item.blanks, 'input'))}</div>
+          <div class="blank-tools">
+            <button class="btn btn-sm btn-check" onclick="checkBlank(this)">提交答案</button>
+            <button class="btn btn-sm" onclick="toggleBlankKey(this)">显示答案</button>
+          </div>
+          <div class="blank-feedback"></div>
+        </div>
+        <div class="blank-key"><div class="ans-label">正确答案</div>
+          <div class="ans-body">${fmt(qWithInputs(item.q, item.blanks, 'key'))}</div></div>`;
+    } else {
+      answerPart = `<div class="ans"><div class="ans-label">答案</div><div class="ans-body">${fmt(item.answer)}</div></div>
+      ${recite?`<div class="recite-ans"><button class="reveal" onclick="toggleReveal(this)">显示答案</button><div class="recite-body"><div class="ans-label">答案</div><div class="ans-body">${fmt(item.answer)}</div></div></div>`:''}`;
+    }
+
+    return `<div class="card${recite&&!blank?' hide-ans':''}" data-i="${i}" data-type="${blank?'blank':'essay'}">
       <div class="qbar" onclick="toggleCard(this)">
         <div class="num">${no}</div>
-        <div><div class="qtext">${fmt(item.q)}</div>${badge}</div>
+        <div><div class="qtext">${qDisplay}${typeTag}</div>${badge}</div>
         <div class="acts" onclick="event.stopPropagation()">
           <button class="icon-btn" onclick="openEdit(${i})" title="编辑"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
           <button class="icon-btn del" onclick="delItem(${i})" title="删除"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></button>
         </div>
         <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
       </div>
-      <div class="ans"><div class="ans-label">答案</div><div class="ans-body">${fmt(item.answer)}</div></div>
-      ${recite?`<div class="recite-ans"><button class="reveal" onclick="toggleReveal(this)">显示答案</button><div class="recite-body"><div class="ans-label">答案</div><div class="ans-body">${fmt(item.answer)}</div></div></div>`:''}
+      ${answerPart}
     </div>`;
   }).join('');
+}
+
+// 填空题：判分。全部正确才通过；有错则标红并自动显示答案
+function normAns(s){ return String(s==null?'':s).replace(/\s+/g,'').replace(/[（）()]/g,'').replace(/[、，,]/g,'').toLowerCase(); }
+function checkBlank(btn){
+  const card = btn.closest('.card');
+  const inputs = card.querySelectorAll('.blank-input[data-a]');
+  let allOk = true, anyFilled = false;
+  inputs.forEach(inp=>{
+    const u = normAns(inp.value), a = normAns(inp.dataset.a);
+    const ok = u!=='' && u===a;
+    if(inp.value.trim()!=='') anyFilled = true;
+    inp.classList.remove('right','wrong');
+    if(ok) inp.classList.add('right');
+    else { inp.classList.add('wrong'); allOk=false; }
+  });
+  const fb = card.querySelector('.blank-feedback');
+  if(!anyFilled){ toast('请先填写答案'); inputs.forEach(x=>x.classList.remove('wrong')); return; }
+  if(allOk){
+    fb.className='blank-feedback ok'; fb.textContent='✓ 回答正确！';
+    card.classList.remove('show-key');
+    const kb = card.querySelector('.blank-tools .btn:not(.btn-check)'); if(kb) kb.textContent='显示答案';
+  } else {
+    fb.className='blank-feedback no'; fb.textContent='✗ 有错误，已为你显示正确答案';
+    card.classList.add('show-key');
+    const kb = card.querySelector('.blank-tools .btn:not(.btn-check)'); if(kb) kb.textContent='收起答案';
+  }
+}
+function toggleBlankKey(btn){
+  const card = btn.closest('.card');
+  const show = card.classList.toggle('show-key');
+  btn.textContent = show ? '收起答案' : '显示答案';
 }
 // 手风琴：展开当前卡片前，先收起其它所有卡片的答案
 function closeAllExcept(exceptCard){
   document.querySelectorAll('.card').forEach(c=>{
     if(c===exceptCard) return;
-    c.classList.remove('open','revealed');
+    c.classList.remove('open','revealed','show-key');
     const b = c.querySelector('.reveal');
     if(b) b.textContent = '显示答案';
+    const kb = c.querySelector('.blank-tools .btn:not(.btn-check)');
+    if(kb) kb.textContent = '显示答案';
+    const fb = c.querySelector('.blank-feedback');
+    if(fb){ fb.textContent=''; fb.className='blank-feedback'; }
+    c.querySelectorAll('.blank-input').forEach(x=>x.classList.remove('right','wrong'));
   });
 }
 // 把指定题目平滑滚动到视野中央（避开顶部吸顶工具栏）
@@ -517,7 +815,8 @@ function openAdd(){
 function openEdit(i){
   editIndex=i; $('#modalTitle').textContent='编辑题目';
   fillCatSelect(data[i].cat || CATS[0].key);
-  $('#fQ').value=data[i].q; $('#fA').value=data[i].answer;
+  $('#fQ').value=data[i].q;
+  $('#fA').value=isBlank(data[i]) ? data[i].blanks.join('；') : data[i].answer;
   $('#mask').classList.add('show'); $('#fQ').focus();
 }
 function closeModal(){ $('#mask').classList.remove('show'); }
@@ -527,7 +826,15 @@ function saveModal(){
   if(editIndex<0){
     data.push({q,answer:a,cat,no:data.length+1});
     curCat = cat; // 新增后定位到该分类，方便看到
-  } else { data[editIndex].q=q; data[editIndex].answer=a; data[editIndex].cat=cat; }
+  } else {
+    const item = data[editIndex];
+    item.q=q; item.cat=cat;
+    if(isBlank(item)){
+      // 填空题：答案从题干括号重新提取
+      const blanks = [...q.matchAll(/（([^）]*)）/g)].map(m=>m[1]);
+      item.blanks = blanks; item.answer = q;
+    } else { item.answer=a; }
+  }
   save(); closeModal(); render();
 }
 function delItem(i){
@@ -567,7 +874,10 @@ $('#fileInput').addEventListener('change', e=>{
     try{
       const d=JSON.parse(r.result);
       if(!Array.isArray(d)||!d.every(x=>x&&typeof x.q==='string'&&typeof x.answer==='string')) throw 0;
-      d.forEach((x,idx)=>{ if(!x.cat) x.cat = MIGRATE[x.no] || MIGRATE[idx+1] || 'concept'; });
+      d.forEach((x,idx)=>{
+        if(!x.cat) x.cat = MIGRATE[x.no] || MIGRATE[idx+1] || 'concept';
+        if(x.type==='blank' && !Array.isArray(x.blanks)) x.blanks = [...x.q.matchAll(/（([^）]*)）/g)].map(m=>m[1]);
+      });
       if(!confirm('导入将覆盖当前全部 '+data.length+' 道题目，确定继续吗？')) return;
       data=d; curCat='all'; save(); render(); toast('已导入 '+d.length+' 道题目');
     }catch(err){ toast('文件格式不正确'); }
